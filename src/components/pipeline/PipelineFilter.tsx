@@ -34,9 +34,11 @@ export default function PipelineFilter({
   /* =========================
    * DERIVED DATA
    * ========================= */
-  const currentYear = String(new Date().getFullYear());
-  const yearOptions = Array.from(new Set([currentYear, "2025"])).sort(
-    (a, b) => Number(b) - Number(a)
+  const currentYear = new Date().getFullYear();
+
+  const yearOptions = Array.from(
+    { length: currentYear + 1 - 2025 + 1 },
+    (_, index) => String(currentYear + 1 - index)
   );
 
   const salesReps = users.filter((u) => u.department === "SALES");
