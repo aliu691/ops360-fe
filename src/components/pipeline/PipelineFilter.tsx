@@ -34,11 +34,12 @@ export default function PipelineFilter({
   /* =========================
    * DERIVED DATA
    * ========================= */
-  const currentYear = new Date().getFullYear();
+  const currentYear = String(new Date().getFullYear());
+  const currentYearNumber = Number(currentYear);
 
   const yearOptions = Array.from(
-    { length: currentYear + 1 - 2025 + 1 },
-    (_, index) => String(currentYear + 1 - index)
+    { length: currentYearNumber - 2025 + 2 },
+    (_, index) => String(currentYearNumber + 1 - index)
   );
 
   const salesReps = users.filter((u) => u.department === "SALES");
